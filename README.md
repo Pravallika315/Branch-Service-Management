@@ -159,6 +159,14 @@ Both documents are available in this repository.
 - Email notifications for request status changes.
 - Customer self-service portal.
 - Advanced request performance analytics.
+  
+## 🎥 Project Demo Video
+
+The complete project demonstration video, showcasing the Branch Service Management application, its features, user roles, request workflow and reports, is available here:
+
+📹 **[Watch Project Demo – Google Drive](https://drive.google.com/drive/folders/1OSfPUQz3neE3hSxPXaRF1-Bdt9rIlAv-?usp=sharing)**
+
+*The demonstration video will be uploaded to this folder.*
 
 ## 👩‍💻 Project Information
 
