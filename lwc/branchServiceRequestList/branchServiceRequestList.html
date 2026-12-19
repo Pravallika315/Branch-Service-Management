@@ -1,0 +1,62 @@
+<template>
+    <lightning-card title="Branch Service Requests" icon-name="standard:case">
+
+        <div class="slds-p-around_medium">
+
+            <!-- Search and Filters -->
+            <div class="filter-container">
+
+                <lightning-input type="search" label="Search Requests"
+                    placeholder="Search by request number or customer name" onchange={handleSearch}>
+                </lightning-input>
+
+                <lightning-combobox label="Filter by Status" value={selectedStatus} options={statusOptions}
+                    onchange={handleStatusChange}>
+                </lightning-combobox>
+
+                <lightning-combobox label="Filter by Priority" value={selectedPriority} options={priorityOptions}
+                    onchange={handlePriorityChange}>
+                </lightning-combobox>
+
+            </div>
+            <div class="slds-grid slds-grid_align-end slds-m-bottom_small">
+                <lightning-button label="Refresh" icon-name="utility:refresh" onclick={handleRefresh}>
+                </lightning-button>
+            </div>
+
+            <!-- Loading -->
+            <template if:true={isLoading}>
+                <lightning-spinner alternative-text="Loading requests">
+                </lightning-spinner>
+            </template>
+
+            <!-- Error -->
+            <template if:true={error}>
+                <div class="slds-text-color_error slds-p-around_medium">
+                    Unable to load service requests.
+                </div>
+            </template>
+
+            <!-- Request Table -->
+            <template if:true={hasRequests}>
+                <div class="slds-m-top_medium">
+
+                    <lightning-datatable key-field="Id" data={filteredRequests} columns={columns} hide-checkbox-column
+                        onrowaction={handleRowAction}>
+                    </lightning-datatable>
+
+                </div>
+            </template>
+
+            <!-- Empty State -->
+            <template if:false={hasRequests}>
+                <template if:false={isLoading}>
+                    <div class="slds-p-around_medium slds-text-align_center">
+                        No service requests found.
+                    </div>
+                </template>
+            </template>
+
+        </div>
+    </lightning-card>
+</template>

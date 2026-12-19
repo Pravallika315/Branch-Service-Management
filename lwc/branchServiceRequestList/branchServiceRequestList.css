@@ -1,0 +1,24 @@
+.filter-container {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    gap: 16px;
+    align-items: end;
+    padding: 15px;
+    background: #f3f3f3;
+    border-radius: 8px;
+}
+
+lightning-datatable {
+    width: 100%;
+}
+
+.slds-text-align_center {
+    color: #706e6b;
+    font-size: 15px;
+}
+
+@media screen and (max-width: 768px) {
+    .filter-container {
+        grid-template-columns: 1fr;
+    }
+}

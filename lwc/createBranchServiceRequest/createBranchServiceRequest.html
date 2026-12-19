@@ -1,0 +1,51 @@
+<template>
+    <lightning-card title="Create Branch Service Request" icon-name="standard:case">
+
+        <div class="form-container">
+
+            <lightning-record-edit-form object-api-name="Branch_Service_Request__c" onsuccess={handleSuccess}
+                onerror={handleError}>
+
+                <lightning-messages></lightning-messages>
+
+                <div class="form-grid">
+
+                    <lightning-input-field field-name="Customer_Name__c" required>
+                    </lightning-input-field>
+
+                    <lightning-input-field field-name="Account_Number__c" required>
+                    </lightning-input-field>
+
+                    <lightning-input-field field-name="Request_Category__c" required>
+                    </lightning-input-field>
+
+                    <lightning-input-field field-name="Priority__c" required>
+                    </lightning-input-field>
+
+                    <lightning-input-field field-name="Branch__c">
+                    </lightning-input-field>
+
+                    <lightning-input-field field-name="Service_Department__c">
+                    </lightning-input-field>
+
+                    <div class="full-width">
+                        <lightning-input-field field-name="Description__c" required>
+                        </lightning-input-field>
+                    </div>
+
+                </div>
+
+                <div class="button-container">
+                    <lightning-button type="submit" label="Submit Request" variant="brand">
+                    </lightning-button>
+
+                    <lightning-button label="Reset" onclick={handleReset} class="reset-button">
+                    </lightning-button>
+                </div>
+
+            </lightning-record-edit-form>
+
+        </div>
+
+    </lightning-card>
+</template>

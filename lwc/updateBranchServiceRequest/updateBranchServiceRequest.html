@@ -1,0 +1,39 @@
+<template>
+    <lightning-card title="Update Service Request" icon-name="standard:case">
+
+        <div class="slds-p-around_medium">
+
+            <template if:true={recordId}>
+
+                <lightning-record-edit-form object-api-name="Branch_Service_Request__c" record-id={recordId}
+                    onsuccess={handleSuccess} onerror={handleError}>
+
+                    <lightning-messages></lightning-messages>
+
+                    <lightning-input-field field-name="Status__c">
+                    </lightning-input-field>
+
+                    <lightning-input-field field-name="Priority__c">
+                    </lightning-input-field>
+
+                    <lightning-input-field field-name="Resolution_Details__c">
+                    </lightning-input-field>
+
+                    <div class="slds-m-top_medium">
+                        <lightning-button type="submit" label="Save Changes" variant="brand">
+                        </lightning-button>
+                    </div>
+
+                </lightning-record-edit-form>
+
+            </template>
+
+            <template if:false={recordId}>
+                <p>
+                    Open a service request record to update its details.
+                </p>
+            </template>
+
+        </div>
+    </lightning-card>
+</template>

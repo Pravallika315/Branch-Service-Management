@@ -1,0 +1,56 @@
+.dashboard-container {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 15px;
+    padding: 20px;
+}
+
+.dashboard-card {
+    padding: 20px;
+    border-radius: 10px;
+    text-align: center;
+    color: white;
+}
+
+.dashboard-card h2 {
+    font-size: 16px;
+    font-weight: bold;
+}
+
+.dashboard-card p {
+    font-size: 30px;
+    font-weight: bold;
+    margin-top: 10px;
+}
+
+.total {
+    background: #1976d2;
+}
+
+.pending {
+    background: #e69b24;
+}
+
+.progress {
+    background: #6c63a8;
+}
+
+.resolved {
+    background: #26945c;
+}
+
+.table-container {
+    padding: 20px;
+}
+
+.section-title {
+    font-size: 18px;
+    font-weight: bold;
+    margin-bottom: 15px;
+}
+
+@media (max-width: 768px) {
+    .dashboard-container {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}

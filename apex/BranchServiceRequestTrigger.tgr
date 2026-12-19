@@ -1,0 +1,15 @@
+trigger BranchServiceRequestTrigger on Branch_Service_Request__c (before insert, before update) {
+
+    for (Branch_Service_Request__c request : Trigger.new) {
+
+        // Automatically set Request Date
+        if (request.Request_Date__c == null) {
+            request.Request_Date__c = Date.today();
+        }
+
+        // Set default Status for new requests
+        if (Trigger.isInsert && request.Status__c == null) {
+            request.Status__c = 'New';
+        }
+    }
+}

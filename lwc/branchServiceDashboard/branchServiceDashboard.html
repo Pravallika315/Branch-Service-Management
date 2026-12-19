@@ -1,0 +1,36 @@
+<template>
+    <lightning-card title="Branch Service Dashboard" icon-name="standard:service_appointment">
+
+        <div class="dashboard-container">
+
+            <div class="dashboard-card total">
+                <h2>Total Requests</h2>
+                <p>{totalRequests}</p>
+            </div>
+
+            <div class="dashboard-card pending">
+                <h2>New Requests</h2>
+                <p>{newRequests}</p>
+            </div>
+
+            <div class="dashboard-card progress">
+                <h2>In Progress</h2>
+                <p>{inProgressRequests}</p>
+            </div>
+
+            <div class="dashboard-card resolved">
+                <h2>Resolved</h2>
+                <p>{resolvedRequests}</p>
+            </div>
+
+        </div>
+
+        <div class="table-container">
+            <h2 class="section-title">Recent Service Requests</h2>
+
+            <lightning-datatable key-field="Id" data={requests} columns={columns} hide-checkbox-column>
+            </lightning-datatable>
+        </div>
+
+    </lightning-card>
+</template>
